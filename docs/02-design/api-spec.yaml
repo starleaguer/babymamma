@@ -1,0 +1,131 @@
+openapi: 3.1.0
+info:
+  title: Baby Meal Guide API (Supabase)
+  version: 1.0.0
+  description: API for managing baby and toddler food recipes.
+
+servers:
+  - url: https://{project_id}.supabase.co/rest/v1
+    variables:
+      project_id:
+        default: your-project-id
+
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: apikey
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        category:
+          type: string
+          enum: [baby, toddler]
+        ingredients:
+          type: array
+          items:
+            type: string
+        instructions:
+          type: string
+        time:
+          type: integer
+          description: Cooking time in minutes
+        difficulty:
+          type: string
+          enum: [Easy, Medium, Hard]
+        image_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+
+security:
+  - apiKey: []
+  - bearerAuth: []
+
+paths:
+  /recipes:
+    get:
+      summary: List recipes
+      parameters:
+        - name: select
+          in: query
+          schema:
+            type: string
+            default: "*"
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [eq.baby, eq.toddler]
+        - name: order
+          in: query
+          schema:
+            type: string
+            default: created_at.desc
+      responses:
+        "200":
+          description: A list of recipes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Recipe"
+
+    post:
+      summary: Create a recipe (Admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Recipe"
+      responses:
+        "201":
+          description: Created
+
+  /recipes?id=eq.{id}:
+    patch:
+      summary: Update a recipe (Admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Recipe"
+      responses:
+        "204":
+          description: Updated
+
+    delete:
+      summary: Delete a recipe (Admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Deleted

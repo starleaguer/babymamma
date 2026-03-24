@@ -1,0 +1,43 @@
+{
+  "version": "2.0",
+  "lastUpdated": "2026-03-24T16:15:29.579Z",
+  "activeFeatures": [],
+  "primaryFeature": null,
+  "features": {},
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Dynamic",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-03-24T14:17:15.322Z",
+    "onboardingCompleted": false,
+    "lastActivity": "2026-03-24T16:15:20.482Z"
+  },
+  "history": [
+    {
+      "timestamp": "2026-03-24T14:17:49.530Z",
+      "action": "session_end",
+      "feature": null,
+      "details": "Session ended"
+    },
+    {
+      "timestamp": "2026-03-24T14:17:49.593Z",
+      "action": "session_end",
+      "feature": null,
+      "details": "Session ended"
+    },
+    {
+      "timestamp": "2026-03-24T16:15:20.407Z",
+      "action": "session_end",
+      "feature": null,
+      "details": "Session ended"
+    },
+    {
+      "timestamp": "2026-03-24T16:15:20.483Z",
+      "action": "session_end",
+      "feature": null,
+      "details": "Session ended"
+    }
+  ]
+}
